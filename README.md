@@ -1,31 +1,31 @@
 # DexSpin
 
-基于 [SuperMimic](https://supermimic.github.io/) 和 MuJoCo 的灵巧手仿真，支持 Wuji Hand 2 和 Sharpa Wave。
+DexSpin simulates dexterous manipulation with the Wuji Hand 2 and Sharpa Wave using [SuperMimic](https://supermimic.github.io/) and MuJoCo.
 
-| Wuji Hand 2 · 旋转方块 | Wuji Hand 2 · 转笔 |
+| Wuji Hand 2 · Cube Reorientation | Wuji Hand 2 · Pen Spinning |
 | :---: | :---: |
-| ![旋转方块](docs/demos/hand2_reorient.gif) | ![转笔](docs/demos/hand2_pen_spin.gif) |
+| ![Wuji Hand 2 rotating a cube](docs/demos/hand2_reorient.gif) | ![Wuji Hand 2 spinning a pen](docs/demos/hand2_pen_spin.gif) |
 
-## 快速开始
+## Quick Start
 
-需要 Linux x86_64、NVIDIA 显卡（CUDA）和 [uv](https://docs.astral.sh/uv/)。在项目根目录运行 `uv sync`。
+You'll need Linux (x86_64), a CUDA-capable NVIDIA GPU, and [uv](https://docs.astral.sh/uv/). Run `uv sync` from the project root to install dependencies.
 
-将 [Wuji 二代预训练权重](https://github.com/CumulusAlpha/Dex-Supermimic/releases/tag/pretrained-wuji-v2) 放入 `logs/dex_supermimic/pretrained/`。任选一个演示，打开终端显示的网址。
+Download the [pretrained Wuji Hand 2 weights](https://github.com/CumulusAlpha/Dex-Supermimic/releases/tag/pretrained-wuji-v2) and place them in `logs/dex_supermimic/pretrained/`. Run either demo below, then open the URL printed in the terminal.
 
 ```bash
-# 旋转方块
+# Cube reorientation
 uv run python webplay_supermimic.py
 
-# 转笔（首次运行前下载参考动作）
+# Pen spinning (download the reference motions before the first run)
 uv run python -m dexspin.tasks.pen_spin.tooling.download
 uv run python webplay_supermimic.py logs/dex_supermimic/pretrained/model_hand2_pen_spin_8000.pt
 ```
 
-训练：`uv run dexspin-train --task hand2-reorient`，转笔任务名为 `hand2-pen-spin`。
+To train a policy for cube reorientation, run `uv run dexspin-train --task hand2-reorient`. For pen spinning, use `--task hand2-pen-spin` instead.
 
-## 跨手实验
+## Cross-Hand Experiments
 
-两种手共用同一任务的网络，配合在线物理规划完成三维方块旋转或水平转笔一圈。权重和对比动画保存到 `logs/cross_hand/`。
+For each task, both hands share a single neural network and use online physics-based planning to rotate a cube in 3D or spin a pen one full turn in the horizontal plane. The experiments save model weights and comparison animations to `logs/cross_hand/`.
 
 ```bash
 uv run python -m dexspin.assets.download_sharpa
